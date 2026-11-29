@@ -19,5 +19,14 @@ const questions = [
       { texte: "Partir dans un monde inconnu", H: 0, N: 2, E: 1 },
       { texte: "Avoir une journée tranquille, loin du bruit", H: 1, N: 0, E: 2 }
     ]
+  },
+  {
+    question: "On te propose de partir dans une destination inconnue, quelle est ta réaction ?",
+    reponses: [
+      { texte: "Oui j’en meurs d’envie !", H: 0, N: 2, E: 1 },
+      { texte: "Avec qui ? Vers où ?", H: 1, N: 0, E: 2 },
+      { texte: "Je ne suis pas sûr, j’aime bien mes repères.", H: 2, N: 0, E: 1 },
+      { texte: "Pourquoi pas ?", H: 0, N: 1, E: 2 }
+    ]
   }
 ];
