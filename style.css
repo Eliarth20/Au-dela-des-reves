@@ -57,3 +57,23 @@ nav a:hover {
   background-color: rgba(243, 238, 230, 0.15);
   border-color: #f3eee6;
 }
+
+/* ORGANISATION DE LA PAGE D'ACCUEIL */
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+header {
+  padding: 60px 20px 40px;
+}
+
+main {
+  flex: 1;
+}
+
+nav {
+  margin-top: 20px;
+}
