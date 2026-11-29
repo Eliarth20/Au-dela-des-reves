@@ -1,16 +1,13 @@
+
 const boutonCommencer = document.getElementById("start-quiz");
 const introduction = document.getElementById("quiz-intro");
 const zoneQuiz = document.getElementById("quiz-content");
+const zoneResultat = document.getElementById("quiz-result");
 
-boutonCommencer.addEventListener("click", function() {
-  introduction.hidden = true;
-  zoneQuiz.hidden = false;
-});
+let questionActuelle = 0;
+let scores = { H: 0, N: 0, E: 0 };
 
-function afficherQuestion(texte) {
-  zoneQuiz.innerHTML = texte;
-}
-
+// LES 10 QUESTIONS
 
 const questions = [
   {
@@ -96,6 +93,8 @@ const questions = [
   }
 ];
 
+// QUESTION DE DEPARTAGE
+
 const questionDepartage = {
   question: "Tu peux rester dans un endroit pour une durée indéterminée. Tu ne sais pas ce qui t’attend. Qu’est-ce qui te ferait choisir ?",
   reponses: [
@@ -105,3 +104,147 @@ const questionDepartage = {
   ]
 };
 
+// LES RESULTATS
+
+const resultats = {
+  H: {
+    titre: "Hélios",
+    texte: "Bravo ! Le monde réel te convient, accompagné des couchers de soleil, de tes activités préférées et des gens que tu connais, tu ne manqueras de rien ! C’est peut-être dans ce monde que se trouvent tes plus beaux rêves."
+  },
+  N: {
+    titre: "Nyx",
+    texte: "Bravo ! Le monde de la nuit et des rêves est fait pour toi. À la rencontre de Séléné, tu découvriras une aventure fantastique inoubliable où l’imagination n’a pas de limite."
+  },
+  E: {
+    titre: "Entre deux mondes",
+    texte: "Entre Hélios et Nyx, le monde est suspendu. Il te faut calme et sérénité en te laissant le choix de ta destination. Tu peux prendre le temps de rêver !"
+  }
+};
+
+// COMMENCER LE QUIZ
+
+boutonCommencer.addEventListener("click", function() {
+  introduction.hidden = true;
+  zoneQuiz.hidden = false;
+  afficherQuestion();
+});
+
+// AFFICHER UNE QUESTION
+
+function afficherQuestion() {
+  const question = questions[questionActuelle];
+
+  zoneQuiz.innerHTML = `
+    <p>Question ${questionActuelle + 1} / ${questions.length}</p>
+    <h2>${question.question}</h2>
+
+    <div id="reponses">
+      ${question.reponses.map((reponse, index) => `
+        <button class="reponse" data-index="${index}">
+          ${reponse.texte}
+        </button>
+      `).join("")}
+    </div>
+  `;
+
+  zoneQuiz.querySelectorAll(".reponse").forEach(function(bouton) {
+    bouton.addEventListener("click", function() {
+      const choix = question.reponses[Number(bouton.dataset.index)];
+
+      enregistrerScore(choix);
+
+      questionActuelle++;
+
+      if (questionActuelle < questions.length) {
+        afficherQuestion();
+      } else {
+        verifierResultat();
+      }
+    });
+  });
+}
+
+// AJOUTER LES POINTS
+
+function enregistrerScore(reponse) {
+  scores.H += reponse.H;
+  scores.N += reponse.N;
+  scores.E += reponse.E;
+}
+
+// VERIFIER SI UN DEPARTAGE EST NECESSAIRE
+
+function verifierResultat() {
+  const maximum = Math.max(scores.H, scores.N, scores.E);
+
+  const gagnants = Object.keys(scores).filter(function(monde) {
+    return scores[monde] === maximum;
+  });
+
+  if (gagnants.length > 1) {
+    afficherDepartage(gagnants);
+  } else {
+    afficherResultat(gagnants[0]);
+  }
+}
+
+// AFFICHER LA QUESTION DE DEPARTAGE
+
+function afficherDepartage(gagnants) {
+  zoneQuiz.innerHTML = `
+    <h2>Un dernier choix...</h2>
+    <p>${questionDepartage.question}</p>
+
+    <div id="reponses">
+      ${questionDepartage.reponses.map((reponse, index) => `
+        <button class="reponse" data-index="${index}">
+          ${reponse.texte}
+        </button>
+      `).join("")}
+    </div>
+  `;
+
+  zoneQuiz.querySelectorAll(".reponse").forEach(function(bouton) {
+    bouton.addEventListener("click", function() {
+      const choix = questionDepartage.reponses[Number(bouton.dataset.index)];
+
+      enregistrerScore(choix);
+
+      const maximum = Math.max(scores.H, scores.N, scores.E);
+
+      const nouveauxGagnants = Object.keys(scores).filter(function(monde) {
+        return scores[monde] === maximum;
+      });
+
+      // Si une égalité persiste, on départage parmi les mondes concernés.
+
+      const gagnant = nouveauxGagnants.length > 1
+        ? nouveauxGagnants[Math.floor(Math.random() * nouveauxGagnants.length)]
+        : nouveauxGagnants[0];
+
+      afficherResultat(gagnant);
+    });
+  });
+}
+
+// AFFICHER LE RESULTAT FINAL
+
+function afficherResultat(monde) {
+  zoneQuiz.hidden = true;
+  zoneResultat.hidden = false;
+
+  zoneResultat.innerHTML = `
+    <h2>${resultats[monde].titre}</h2>
+    <p>${resultats[monde].texte}</p>
+
+    <button id="recommencer">Recommencer</button>
+  `;
+
+  document.getElementById("recommencer").addEventListener("click", function() {
+    scores = { H: 0, N: 0, E: 0 };
+    questionActuelle = 0;
+
+    zoneResultat.hidden = true;
+    introduction.hidden = false;
+  });
+}
