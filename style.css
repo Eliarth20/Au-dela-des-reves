@@ -273,22 +273,10 @@ nav {
   width: 100%;
 }
 
-.page-quiz.quiz-en-cours .quiz-card {
+.page-quiz.quiz-en-cours .quiz-card:not([hidden]) {
   min-height: 70vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: 60px;
-}
-
-.page-quiz.quiz-en-cours #reponses {
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
-  width: 100%;
-}
-/* RESPECTER LES ELEMENTS MASQUES */
-
-.page-quiz [hidden] {
-  display: none !important;
 }
