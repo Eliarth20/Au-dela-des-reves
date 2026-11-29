@@ -126,6 +126,9 @@ const resultats = {
 boutonCommencer.addEventListener("click", function() {
   introduction.hidden = true;
   zoneQuiz.hidden = false;
+
+  document.body.classList.add("quiz-en-cours");
+
   afficherQuestion();
 });
 
