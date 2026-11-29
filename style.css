@@ -262,21 +262,30 @@ nav {
   padding: 20px;
 }
 
+/* MODE IMMERSIF : LE QUIZ OCCUPE TOUT L'ECRAN */
+
 .page-quiz.quiz-en-cours main {
   min-height: 100vh;
   width: 100%;
-  padding: 100px 5vw 40px;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
 }
 
 .page-quiz.quiz-en-cours #quiz {
-  max-width: 1200px;
+  max-width: none;
   width: 100%;
+  flex: 1;
 }
 
 .page-quiz.quiz-en-cours .quiz-card:not([hidden]) {
-  min-height: 70vh;
+  width: 100%;
+  min-height: 100vh;
+  border-radius: 0;
+  border: none;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 60px;
+  padding: 100px 10%;
 }
