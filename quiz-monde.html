@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,21 +10,23 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="page-quiz">
+
+  <header class="quiz-header">
+    <a href="index.html" class="site-title">Au-delà des rêves</a>
+  </header>
 
   <main id="quiz">
 
-    <section id="quiz-intro">
+    <section id="quiz-intro" class="quiz-card">
       <h1>Quel monde te correspond ?</h1>
 
-      <p>
-        Et si tu découvrais le monde auquel tu appartiens ?
-      </p>
+      <p>Et si tu découvrais le monde auquel tu appartiens ?</p>
 
-      <button id="start-quiz">Commencer</button>
+      <button id="start-quiz" class="quiz-button">Commencer</button>
     </section>
 
-    <section id="quiz-content" hidden>
+    <section id="quiz-content" class="quiz-card" hidden>
     </section>
 
     <section id="quiz-result" hidden>
