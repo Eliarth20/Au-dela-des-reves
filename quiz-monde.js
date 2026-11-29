@@ -134,11 +134,22 @@ boutonCommencer.addEventListener("click", function() {
 
 // AFFICHER UNE QUESTION
 
+
 function afficherQuestion() {
   const question = questions[questionActuelle];
+  const progression = ((questionActuelle + 1) / questions.length) * 100;
 
   zoneQuiz.innerHTML = `
-    <p>Question ${questionActuelle + 1} / ${questions.length}</p>
+    <div class="progression-quiz">
+      <p class="compteur-question">
+        Question ${questionActuelle + 1} / ${questions.length}
+      </p>
+
+      <div class="barre-progression">
+        <div class="barre-remplissage" style="width: ${progression}%"></div>
+      </div>
+    </div>
+
     <h2>${question.question}</h2>
 
     <div id="reponses">
@@ -166,6 +177,7 @@ function afficherQuestion() {
     });
   });
 }
+
 
 // AJOUTER LES POINTS
 
