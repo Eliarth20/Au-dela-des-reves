@@ -287,4 +287,8 @@ nav {
   margin-right: auto;
   width: 100%;
 }
+/* RESPECTER LES ELEMENTS MASQUES */
 
+.page-quiz [hidden] {
+  display: none !important;
+}
