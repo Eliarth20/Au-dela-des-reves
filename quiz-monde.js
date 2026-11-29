@@ -11,6 +11,7 @@ function afficherQuestion(texte) {
   zoneQuiz.innerHTML = texte;
 }
 
+
 const questions = [
   {
     question: "Si tu pouvais passer une journée libre, tu ferais quoi ?",
@@ -28,5 +29,79 @@ const questions = [
       { texte: "Je ne suis pas sûr, j’aime bien mes repères.", H: 2, N: 0, E: 1 },
       { texte: "Pourquoi pas ?", H: 0, N: 1, E: 2 }
     ]
+  },
+  {
+    question: "Dans quel environnement es-tu le plus à l’aise ?",
+    reponses: [
+      { texte: "Dans un endroit animé", H: 1, N: 2, E: 0 },
+      { texte: "Dans la nature", H: 1, N: 2, E: 0 },
+      { texte: "Un endroit calme à l’écart, seul", H: 0, N: 1, E: 2 },
+      { texte: "Un lieu changeant qui me surprend", H: 1, N: 2, E: 0 }
+    ]
+  },
+  {
+    question: "Tu découvres quelque chose que tu n’avais jamais vu avant, tu fais quoi ?",
+    reponses: [
+      { texte: "Je vais rester à trois mètres pour observer mes chances de survie", H: 2, N: 1, E: 0 },
+      { texte: "OMG JE VEUX SAVOIR", H: 1, N: 2, E: 0 },
+      { texte: "C’est dangereux ?", H: 1, N: 0, E: 2 }
+    ]
+  },
+  {
+    question: "Qu’est-ce qui te rend le plus heureux ?",
+    reponses: [
+      { texte: "Je veux être libre", H: 0, N: 1, E: 2 },
+      { texte: "Je veux toujours apprendre", H: 1, N: 1, E: 1 },
+      { texte: "Je voudrais être à ma place", H: 2, N: 0, E: 1 }
+    ]
+  },
+  {
+    question: "Quelle est ta soirée idéale ?",
+    reponses: [
+      { texte: "Autour d’un repas avec les amours de ma vie (ton chat compte)", H: 2, N: 1, E: 0 },
+      { texte: "À contempler le ciel, la lune et les étoiles", H: 0, N: 2, E: 1 },
+      { texte: "Profiter du silence dans un endroit paisible", H: 0, N: 1, E: 2 }
+    ]
+  },
+  {
+    question: "Tu dois faire un choix, qu’est-ce qui t’aide le plus ?",
+    reponses: [
+      { texte: "Appel à un ami", H: 2, N: 1, E: 0 },
+      { texte: "Écouter mon intuition", H: 1, N: 0, E: 2 },
+      { texte: "Réfléchir à toutes les possibilités", H: 2, N: 0, E: 1 }
+    ]
+  },
+  {
+    question: "Laquelle de ces phrases te correspond le mieux ?",
+    reponses: [
+      { texte: "Je veux prévoir les choses.", H: 2, N: 0, E: 1 },
+      { texte: "J’aime vivre au jour le jour", H: 1, N: 1, E: 1 },
+      { texte: "J’ai souvent l’impression d’être ailleurs", H: 0, N: 1, E: 2 }
+    ]
+  },
+  {
+    question: "Tu peux modifier un aspect de ton quotidien, tu choisis quoi ?",
+    reponses: [
+      { texte: "J’ai besoin de plus de temps", H: 2, N: 0, E: 1 },
+      { texte: "Je veux découvrir de nouvelles choses", H: 0, N: 2, E: 1 }
+    ]
+  },
+  {
+    question: "Quelqu’un te confie un secret important, tu réagis comment ?",
+    reponses: [
+      { texte: "Je le garde pour moi", H: 0, N: 1, E: 2 },
+      { texte: "Pourquoi elle me le dit à moi ?", H: 1, N: 2, E: 0 },
+      { texte: "Si je le dis à 1 personne, c’est toujours secret hein ?", H: 2, N: 1, E: 0 }
+    ]
   }
 ];
+
+const questionDepartage = {
+  question: "Tu peux rester dans un endroit pour une durée indéterminée. Tu ne sais pas ce qui t’attend. Qu’est-ce qui te ferait choisir ?",
+  reponses: [
+    { texte: "La certitude de retrouver ce qui m’est familier", H: 2, N: 0, E: 0 },
+    { texte: "La promesse de découvrir des choses extraordinaires", H: 0, N: 2, E: 0 },
+    { texte: "Pouvoir aller ailleurs sans contrainte", H: 0, N: 0, E: 2 }
+  ]
+};
+
