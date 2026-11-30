@@ -319,3 +319,20 @@ nav {
   border-radius: 20px;
   transition: width 0.5s ease;
 }
+/* TRANSITION D'APPARITION DES QUESTIONS */
+
+@keyframes apparitionQuiz {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-quiz.quiz-en-cours #quiz-content:not([hidden]) > * {
+  animation: apparitionQuiz 0.5s ease both;
+}
