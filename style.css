@@ -336,3 +336,29 @@ nav {
 .page-quiz.quiz-en-cours #quiz-content:not([hidden]) > * {
   animation: apparitionQuiz 0.5s ease both;
 }
+/* BOUTON RECOMMENCER */
+
+#recommencer {
+  margin-top: 35px;
+  padding: 14px 35px;
+
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+
+  color: #f3eee6;
+  background: rgba(214, 184, 122, 0.12);
+
+  border: 1px solid #d6b87a;
+  border-radius: 40px;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+#recommencer:hover {
+  background: rgba(214, 184, 122, 0.25);
+  box-shadow: 0 0 18px rgba(214, 184, 122, 0.15);
+  transform: translateY(-2px);
+}
