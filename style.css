@@ -361,3 +361,11 @@ nav {
   box-shadow: 0 0 18px rgba(214, 184, 122, 0.15);
   transform: translateY(-2px);
 }
+
+.boutons-resultat {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
