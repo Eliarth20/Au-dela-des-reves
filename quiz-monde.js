@@ -252,8 +252,13 @@ function afficherResultat(monde) {
     <h2>${resultats[monde].titre}</h2>
     <p>${resultats[monde].texte}</p>
 
-    <button id="recommencer">Recommencer</button>
-  `;
+    <div class="boutons-resultat">
+  <button id="recommencer">Recommencer</button>
+
+  <a href="index.html" class="retour-accueil">
+    Retour à l'univers
+  </a>
+</div>
 
   document.getElementById("recommencer").addEventListener("click", function() {
     scores = { H: 0, N: 0, E: 0 };
