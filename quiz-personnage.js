@@ -214,9 +214,9 @@ function afficherQuestion() {
   });
 }
 
+
 function afficherResultat() {
   zoneQuiz.hidden = true;
-  zoneResultat.hidden = false;
 
   const meilleurScore = Math.max(...Object.values(scores));
 
@@ -224,16 +224,64 @@ function afficherResultat() {
     personnage => scores[personnage] === meilleurScore
   );
 
-  const resultatsHTML = gagnants.map(personnage => `
+  // S'il n'y a qu'un seul gagnant, on affiche directement son résultat
+  if (gagnants.length === 1) {
+    afficherPersonnage(gagnants[0]);
+    return;
+  }
+
+  // Sinon, on affiche la question de départage
+  afficherQuestionDepartage(gagnants);
+}
+
+function afficherQuestionDepartage(gagnants) {
+  zoneQuiz.hidden = false;
+  zoneResultat.hidden = true;
+
+  const reponsesDepartage = [
+    { personnage: "Peter", texte: "Une carte vers l'inconnu. Je veux découvrir ce qui se cache au-delà de l'horizon." },
+    { personnage: "Lea", texte: "Une bande de compagnons prêts à me suivre dans toutes mes idées !" },
+    { personnage: "Morphee", texte: "Un carnet rempli de rêves, d'histoires et de possibilités infinies." },
+    { personnage: "Selene", texte: "Une lumière capable de me montrer ce que les autres ne voient pas." },
+    { personnage: "Helios", texte: "Une boussole pour toujours savoir où aller, même lorsque le chemin devient difficile." },
+    { personnage: "Iselos", texte: "Un objet mystérieux dont personne ne connaît les pouvoirs… histoire de voir ce qui va se passer !" },
+    { personnage: "Dimble", texte: "Un compagnon de voyage qui ne refuse jamais une aventure, même la plus improbable !" }
+  ];
+
+  const choixPossibles = reponsesDepartage.filter(
+    reponse => gagnants.includes(reponse.personnage)
+  );
+
+  zoneQuiz.innerHTML = `
+    <h2>Une dernière question pour te départager…</h2>
+    <p>Si tu devais choisir une seule chose pour te guider dans tes aventures, laquelle serait-ce ?</p>
+
+    <div id="reponses">
+      ${choixPossibles.map((reponse, index) => `
+        <button class="reponse" data-index="${index}">
+          ${reponse.texte}
+        </button>
+      `).join("")}
+    </div>
+  `;
+
+  document.querySelectorAll(".reponse").forEach(bouton => {
+    bouton.addEventListener("click", function() {
+      const choix = choixPossibles[Number(this.dataset.index)];
+      afficherPersonnage(choix.personnage);
+    });
+  });
+}
+
+function afficherPersonnage(personnage) {
+  zoneQuiz.hidden = true;
+  zoneResultat.hidden = false;
+
+  zoneResultat.innerHTML = `
     <div class="resultat-personnage">
       <h2>${personnages[personnage].titre}</h2>
       <p>${personnages[personnage].texte}</p>
     </div>
-  `).join("");
-
-  zoneResultat.innerHTML = `
-    ${gagnants.length > 1 ? "<h2>Plusieurs personnages te correspondent !</h2>" : ""}
-    ${resultatsHTML}
 
     <div class="boutons-resultat">
       <button id="recommencer">Recommencer</button>
@@ -258,3 +306,4 @@ function afficherResultat() {
     introduction.hidden = false;
   });
 }
+
