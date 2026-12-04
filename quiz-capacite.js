@@ -179,12 +179,25 @@ function afficherResultat() {
   afficherQuestionDepartage(gagnants);
 }
 
+
 function afficherQuestionDepartage(gagnants) {
   const reponsesDepartage = [
-    { capacite: "F", texte: "Apporter de la lumière et de la bonne humeur, même dans les journées les plus sombres." },
-    { capacite: "N", texte: "Veiller à ce que tout reste en harmonie, sans jamais perdre patience." },
-    { capacite: "R", texte: "Préserver les souvenirs et les rêves pour qu'ils ne disparaissent jamais." },
-    { capacite: "S", texte: "Partir en mission pour protéger ceux qui comptent sur moi." }
+    {
+      capacite: "F",
+      texte: "Organiser une petite fête improvisée avec les habitants de Nyx."
+    },
+    {
+      capacite: "N",
+      texte: "M'installer dans un endroit tranquille et regarder le ciel changer de couleur."
+    },
+    {
+      capacite: "R",
+      texte: "Revoir les endroits que j'ai découverts et me remémorer les aventures vécues."
+    },
+    {
+      capacite: "S",
+      texte: "Accompagner quelqu'un qui a besoin d'aide, même si je ne sais pas encore où cela me mènera."
+    }
   ];
 
   const choixPossibles = reponsesDepartage.filter(
@@ -194,8 +207,8 @@ function afficherQuestionDepartage(gagnants) {
   zoneQuiz.hidden = false;
 
   zoneQuiz.innerHTML = `
-    <h2>Une dernière question pour découvrir ta capacité…</h2>
-    <p>Si Nyx avait besoin de toi pour une seule mission, laquelle choisirais-tu ?</p>
+    <h2>Une dernière question pour te départager…</h2>
+    <p>Tu as une soirée entière à passer dans Nyx, sans aucune obligation. Qu'est-ce qui te ferait le plus plaisir ?</p>
 
     <div id="reponses">
       ${choixPossibles.map((reponse, index) => `
