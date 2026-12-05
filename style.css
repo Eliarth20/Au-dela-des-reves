@@ -369,3 +369,12 @@ nav {
   gap: 20px;
   flex-wrap: wrap;
 }
+.titre-cadeaux {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  font-weight: normal;
+  letter-spacing: 1px;
+  color: #f3eee6;
+  margin: 20px 0 45px;
+}
