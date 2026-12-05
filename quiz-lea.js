@@ -85,7 +85,7 @@ const questions = [
 const cadeaux = {
   B: {
     titre: "Léa t’offrirait un bracelet !",
-    description: "Il symbolisera votre amitié. Elle a demandé de l’aide à Ariane pour le choisir et lui a même demandé ta couleur préférée !"
+    description: "Il symbolisera notre amitié. J'ai demandé de l’aide à Ariane pour le choisir etje lui ai demandé ta couleur préférée !"
   },
   F: {
     titre: "Léa t’offrirait un bouquet de fleurs !",
@@ -93,7 +93,7 @@ const cadeaux = {
   },
   P: {
     titre: "Léa t’offrirait une peluche !",
-    description: "Pour qu’elle te fasse rire et te réconforte quand Léa ne peut pas être là."
+    description: "Pour qu’elle te fasse rire et te réconforte quand je ne peux pas être là."
   },
   S: {
     titre: "Léa t’offrirait des bonbons !",
