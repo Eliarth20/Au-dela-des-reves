@@ -251,10 +251,9 @@ function afficherResultat(monde) {
   zoneQuiz.hidden = true;
   zoneResultat.hidden = false;
 
-  zoneResultat.innerHTML = `
+ zoneResultat.innerHTML = `
+    <div class="symbole-resultat">${resultats[monde].symbole}</div>
     <h2>${resultats[monde].titre}</h2>
-    <p>${resultats[monde].texte}</p>
-
     <div class="boutons-resultat">
       <button id="recommencer">Recommencer</button>
 
