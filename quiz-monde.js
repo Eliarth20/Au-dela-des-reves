@@ -262,6 +262,7 @@ function afficherResultat(monde) {
   `;
 
   document.getElementById("recommencer").addEventListener("click", function() {
+    document.body.classList.remove("quiz-en-cours");
     scores = { H: 0, N: 0, E: 0 };
     questionActuelle = 0;
 
