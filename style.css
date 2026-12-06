@@ -385,7 +385,6 @@ body.page-quiz-selection {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
   align-items: center;
   text-align: center;
   background:
@@ -393,51 +392,67 @@ body.page-quiz-selection {
     url("images/perso-quiz.png") center center / cover no-repeat fixed;
 }
 
-/* TITRE EN HAUT DE LA PAGE */
+/* TITRE */
 body.page-quiz-selection header {
   width: 100%;
   padding: 25px 20px 10px;
 }
 
-/* LES QUIZ AU CENTRE */
+/* AMAS DE QUIZ */
 body.page-quiz-selection main {
   width: 100%;
   flex: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
-body.page-quiz-selection nav {
-  max-width: 1100px;
-  margin: 0 auto;
+body.page-quiz-selection .quiz-list {
+  width: min(850px, 90%);
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
-  padding: 25px;
+  gap: 18px 22px;
+  padding: 35px 20px 55px;
 }
 
 /* BOUTONS */
-body.page-quiz-selection nav a {
-  background: rgba(15, 13, 35, 0.78);
-  backdrop-filter: blur(6px);
+body.page-quiz-selection .quiz-list a {
+  display: inline-block;
+  background: rgba(15, 13, 35, 0.82);
+  backdrop-filter: blur(7px);
   border: 1px solid rgba(243, 238, 230, 0.8);
   color: #f3eee6;
-  padding: 13px 20px;
+  padding: 14px 22px;
   border-radius: 30px;
   text-decoration: none;
+  font-size: 1rem;
   transition: all 0.3s ease;
 }
 
-body.page-quiz-selection nav a:hover {
-  background: rgba(214, 184, 122, 0.3);
-  border-color: #d6b87a;
-  transform: translateY(-3px);
+/* PETITES VARIATIONS DE TAILLE ET DE POSITION */
+body.page-quiz-selection .quiz-list a:nth-child(2),
+body.page-quiz-selection .quiz-list a:nth-child(6) {
+  font-size: 1.08rem;
+  padding: 16px 25px;
 }
 
+body.page-quiz-selection .quiz-list a:nth-child(3),
+body.page-quiz-selection .quiz-list a:nth-child(7) {
+  transform: translateY(9px);
+}
+
+body.page-quiz-selection .quiz-list a:nth-child(4) {
+  transform: translateY(-7px);
+}
+
+/* SURVOL */
+body.page-quiz-selection .quiz-list a:hover {
+  background: rgba(214, 184, 122, 0.3);
+  border-color: #d6b87a;
+  transform: translateY(-4px);
+}
 /* FOND DES PAGES DE QUIZ */
 
 /* Avant de commencer : illustration des personnages */
