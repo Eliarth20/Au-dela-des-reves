@@ -21,7 +21,10 @@ body:not(.page-quiz) {
   justify-content: center;
   align-items: center;
   background:
-    linear-gradient(rgba(10, 15, 35, 0.35), rgba(10, 15, 35, 0.55)),
+    linear-gradient(
+      rgba(10, 15, 35, 0.35),
+      rgba(10, 15, 35, 0.55)
+    ),
     url("images/nyx.png") center center / cover no-repeat fixed;
 }
 
@@ -73,6 +76,7 @@ nav a:hover {
   border-color: #d6b87a;
   transform: translateY(-3px);
 }
+
 
 
 /* ================================= */
