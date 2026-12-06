@@ -379,3 +379,56 @@ nav a:hover {
   color: #f3eee6;
   margin: 20px 0 45px;
 }
+
+/* PAGE DE SÉLECTION DES QUIZ */
+body.page-quiz-selection {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background:
+    linear-gradient(rgba(10, 10, 25, 0.15), rgba(10, 10, 25, 0.25)),
+    url("images/perso-quiz.png") center center / cover no-repeat fixed;
+}
+
+body.page-quiz-selection header {
+  padding: 35px 20px 20px;
+}
+
+body.page-quiz-selection main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+body.page-quiz-selection nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 25px;
+}
+
+body.page-quiz-selection nav a {
+  background: rgba(15, 13, 35, 0.75);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(243, 238, 230, 0.8);
+  color: #f3eee6;
+  padding: 13px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+body.page-quiz-selection nav a:hover {
+  background: rgba(214, 184, 122, 0.3);
+  border-color: #d6b87a;
+  transform: translateY(-3px);
+}
