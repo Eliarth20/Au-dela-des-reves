@@ -103,7 +103,6 @@ const questionDepartage = {
     { texte: "Pouvoir aller ailleurs sans contrainte", H: 0, N: 0, E: 2 }
   ]
 };
-
 // LES RESULTATS
 
 const resultats = {
@@ -112,18 +111,19 @@ const resultats = {
     symbole: "☀️",
     texte: "Bravo ! Le monde réel te convient, accompagné des couchers de soleil, de tes activités préférées et des gens que tu connais, tu ne manqueras de rien ! C’est peut-être dans ce monde que se trouvent tes plus beaux rêves."
   },
+
   N: {
     titre: "Nyx",
     symbole: "🌙",
     texte: "Bravo ! Le monde de la nuit et des rêves est fait pour toi. À la rencontre de Séléné, tu découvriras une aventure fantastique inoubliable où l’imagination n’a pas de limite."
   },
+
   E: {
     titre: "Entre deux mondes",
     symbole: "⭐",
     texte: "Entre Hélios et Nyx, le monde est suspendu. Il te faut calme et sérénité en te laissant le choix de ta destination. Tu peux prendre le temps de rêver !"
   }
 };
-
 // COMMENCER LE QUIZ
 
 boutonCommencer.addEventListener("click", function() {
