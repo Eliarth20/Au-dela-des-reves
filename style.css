@@ -432,3 +432,17 @@ body.page-quiz-selection nav a:hover {
   border-color: #d6b87a;
   transform: translateY(-3px);
 }
+
+/* FOND DES PAGES DE QUIZ */
+
+/* Avant de commencer : illustration des personnages */
+body.page-quiz {
+  background:
+    url("images/perso-quiz.png") center center / cover no-repeat fixed;
+}
+
+/* Après avoir cliqué sur Commencer : fond étoilé */
+body.page-quiz.quiz-en-cours {
+  background:
+    url("images/fond.png") center center / cover no-repeat fixed;
+}
