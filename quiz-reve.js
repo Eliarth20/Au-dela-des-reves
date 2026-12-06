@@ -52,7 +52,7 @@ const questions = [
     ]
   },
   {
-    texte: "Si tu pouvais vivre dans un endroit de tes rêves, lequel choisirais-tu ?",
+    texte: "Si tu pouvais vivre dans l'endroit de tes rêves, lequel ce serait ?",
     reponses: [
       { texte: "Une grande demeure magnifique.", reve: "R" },
       { texte: "Une maison chaleureuse.", reve: "F" },
