@@ -250,18 +250,19 @@ function afficherDepartage(gagnants) {
 function afficherResultat(monde) {
   zoneQuiz.hidden = true;
   zoneResultat.hidden = false;
+zoneResultat.innerHTML = `
+  <div class="symbole-resultat">${resultats[monde].symbole}</div>
+  <h2>${resultats[monde].titre}</h2>
+  <p>${resultats[monde].texte}</p>
 
- zoneResultat.innerHTML = `
-    <div class="symbole-resultat">${resultats[monde].symbole}</div>
-    <h2>${resultats[monde].titre}</h2>
-    <div class="boutons-resultat">
-      <button id="recommencer">Recommencer</button>
+  <div class="boutons-resultat">
+    <button id="recommencer">Recommencer</button>
 
-      <a href="index.html" class="retour-accueil">
-        Retour à l'univers
-      </a>
-    </div>
-  `;
+    <a href="index.html" class="retour-accueil">
+      Retour à l'univers
+    </a>
+  </div>
+`;
 
   document.getElementById("recommencer").addEventListener("click", function() {
     document.body.classList.remove("quiz-en-cours");
