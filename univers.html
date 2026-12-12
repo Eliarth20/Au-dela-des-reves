@@ -25,16 +25,40 @@
       que l'univers te cache encore !
     </p>
 
-    <div class="livre">
-      <div class="livre-couverture">
-        <p>Au-delà des rêves</p>
-        <span>Un voyage au cœur de Nyx</span>
-      </div>
+<div class="livre-scene">
+
+  <div class="livre" id="livre">
+
+    <div class="livre-couverture" id="couverture">
+      <p>Au-delà des rêves</p>
+      <span>Un voyage au cœur de Nyx</span>
     </div>
 
-    <button class="ouvrir-livre" id="ouvrir-livre">
-      Ouvrir le livre
-    </button>
+    <div class="pages" id="pages">
+      <button class="fleche-page" id="precedent" aria-label="Page précédente">‹</button>
+
+      <div class="double-page">
+        <div class="page-interieure" id="page-gauche">
+          <h2>Bienvenue dans Nyx</h2>
+          <p>Un monde rempli de rêves, de rencontres et de mystères...</p>
+        </div>
+
+        <div class="page-interieure" id="page-droite">
+          <h2>Les histoires commencent ici</h2>
+          <p>Découvre les récits qui se cachent au-delà des rêves.</p>
+        </div>
+      </div>
+
+      <button class="fleche-page" id="suivant" aria-label="Page suivante">›</button>
+    </div>
+
+  </div>
+
+</div>
+
+<button class="ouvrir-livre" id="ouvrir-livre">Ouvrir le livre</button>
+
+ 
 
   </main>
 
