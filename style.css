@@ -466,3 +466,105 @@ body.page-quiz.quiz-en-cours {
   background:
     url("images/fond.png") center center / cover no-repeat fixed;
 }
+
+
+/* ================================= */
+/* PAGE UNIVERS - LE LIVRE           */
+/* ================================= */
+
+body.page-univers {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background:
+    radial-gradient(ellipse at center, #29314b 0%, #101a2b 85%);
+  color: #f3eee6;
+}
+
+body.page-univers header {
+  width: 100%;
+  padding: 30px 20px;
+}
+
+body.page-univers .univers-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+body.page-univers .univers-container h1 {
+  font-size: 2.4rem;
+  font-weight: normal;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+body.page-univers .univers-container > p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+
+/* COUVERTURE PROVISOIRE */
+
+.livre {
+  width: 310px;
+  height: 430px;
+  padding: 12px;
+  background: #8c693d;
+  border: 3px solid #d6b87a;
+  border-radius: 8px 18px 18px 8px;
+  box-shadow:
+    12px 15px 30px rgba(0, 0, 0, 0.45),
+    inset 3px 0 5px rgba(255, 255, 255, 0.2);
+}
+
+.livre-couverture {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  background: #f1e5c9;
+  border: 2px solid #d6b87a;
+  outline: 1px solid #a17b48;
+  outline-offset: -10px;
+  color: #59452e;
+}
+
+.livre-couverture p {
+  font-size: 2rem;
+  line-height: 1.4;
+  letter-spacing: 2px;
+}
+
+.livre-couverture span {
+  font-size: 1rem;
+  font-style: italic;
+}
+
+/* BOUTON */
+
+.ouvrir-livre {
+  margin-top: 35px;
+  padding: 14px 35px;
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  color: #f3eee6;
+  background: rgba(214, 184, 122, 0.12);
+  border: 1px solid #d6b87a;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ouvrir-livre:hover {
+  background: rgba(214, 184, 122, 0.25);
+  transform: translateY(-3px);
+}
