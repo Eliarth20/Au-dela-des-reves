@@ -679,10 +679,13 @@ body.page-univers .livre {
 
 /* BOUTON OUVRIR */
 
-.ouvrir-livre {
-margin-top: 70px;
-position: relative;
-z-index: 6;
+/* BOUTON OUVRIR LE LIVRE */
+
+body.page-univers .ouvrir-livre {
+  display: block;
+  position: relative;
+  z-index: 6;
+  margin: 35px auto 50px;
   padding: 14px 35px;
   font-family: Georgia, serif;
   font-size: 1.1rem;
@@ -692,6 +695,14 @@ z-index: 6;
   border-radius: 30px;
   cursor: pointer;
   transition: all 0.3s ease;
+}
+body.page-univers .livre-scene {
+  display: block;
+  flex-shrink: 0;
+}
+body.page-univers .ouvrir-livre:hover {
+  background: rgba(214, 184, 122, 0.25);
+  transform: translateY(-3px);
 }
 
 .ouvrir-livre:hover {
