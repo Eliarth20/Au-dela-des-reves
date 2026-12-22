@@ -680,7 +680,9 @@ body.page-univers .livre {
 /* BOUTON OUVRIR */
 
 .ouvrir-livre {
-  margin-top: 35px;
+margin-top: 70px;
+position: relative;
+z-index: 6;
   padding: 14px 35px;
   font-family: Georgia, serif;
   font-size: 1.1rem;
