@@ -467,7 +467,6 @@ body.page-quiz.quiz-en-cours {
     url("images/fond.png") center center / cover no-repeat fixed;
 }
 
-
 /* ================================= */
 /* PAGE UNIVERS - LE LIVRE           */
 /* ================================= */
@@ -489,6 +488,7 @@ body.page-univers header {
 }
 
 body.page-univers .univers-container {
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -509,38 +509,57 @@ body.page-univers .univers-container > p {
   margin-bottom: 40px;
 }
 
-/* COUVERTURE PROVISOIRE */
+/* SCENE DU LIVRE */
 
-.livre {
-  width: 310px;
-  height: 430px;
-  padding: 12px;
-  background: #8c693d;
-  border: 3px solid #d6b87a;
-  border-radius: 8px 18px 18px 8px;
-  box-shadow:
-    12px 15px 30px rgba(0, 0, 0, 0.45),
-    inset 3px 0 5px rgba(255, 255, 255, 0.2);
+.livre-scene {
+  width: 650px;
+  max-width: 85vw;
+  perspective: 1800px;
+  margin: 10px auto;
 }
 
+body.page-univers .livre {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* COUVERTURE */
 
 .livre-couverture {
-  width: 100%;
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 50%;
   height: 100%;
-  position: relative;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 25px;
+
   background: #f1e5c9;
-  border: 2px solid #b18b50;
-  outline: 1px solid #b18b50;
+  border: 5px solid #b18b50;
+  border-radius: 8px 12px 12px 8px;
+  outline: 1px solid #d6b87a;
   outline-offset: -12px;
   color: #59452e;
+
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 1.5s ease;
 }
 
-/* CADRE ORNEMENTAL */
+/* ORNEMENT */
+
 .livre-couverture::before {
   content: "✧";
   position: absolute;
@@ -554,7 +573,8 @@ body.page-univers .univers-container > p {
   padding-top: 15px;
 }
 
-/* TITRE */
+/* TITRE ET SOUS-TITRE */
+
 .livre-couverture p {
   position: relative;
   z-index: 1;
@@ -565,7 +585,6 @@ body.page-univers .univers-container > p {
   letter-spacing: 2px;
 }
 
-/* SOUS-TITRE */
 .livre-couverture span {
   position: relative;
   z-index: 1;
@@ -573,13 +592,92 @@ body.page-univers .univers-container > p {
   font-style: italic;
 }
 
+/* PAGES INTERIEURES */
 
-.livre-couverture span {
-  font-size: 1rem;
-  font-style: italic;
+.pages {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease;
 }
 
-/* BOUTON */
+.double-page {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background: #f1e5c9;
+  color: #59452e;
+  border: 3px solid #b18b50;
+  border-radius: 5px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.page-interieure {
+  width: 50%;
+  height: 100%;
+  padding: 45px 30px;
+  text-align: center;
+  border-right: 1px solid rgba(161, 123, 72, 0.5);
+}
+
+.page-interieure:last-child {
+  border-right: none;
+}
+
+.page-interieure h2 {
+  font-size: 1.5rem;
+  font-weight: normal;
+  margin-bottom: 25px;
+}
+
+.page-interieure p {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* OUVERTURE DU LIVRE */
+
+.livre.ouvert .livre-couverture {
+  transform: rotateY(-175deg);
+}
+
+.livre.ouvert .pages {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0.5s;
+}
+
+/* FLECHES */
+
+.fleche-page {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #8c693d;
+  font-family: Georgia, serif;
+  font-size: 3rem;
+  cursor: pointer;
+  padding: 10px;
+}
+
+#precedent {
+  left: -45px;
+}
+
+#suivant {
+  right: -45px;
+}
+
+.fleche-page:hover {
+  color: #d6b87a;
+}
+
+/* BOUTON OUVRIR */
 
 .ouvrir-livre {
   margin-top: 35px;
@@ -597,4 +695,40 @@ body.page-univers .univers-container > p {
 .ouvrir-livre:hover {
   background: rgba(214, 184, 122, 0.25);
   transform: translateY(-3px);
+}
+
+/* PETITS ECRANS */
+
+@media (max-width: 600px) {
+  .livre-scene {
+    width: 85vw;
+  }
+
+  body.page-univers .livre {
+    height: 320px;
+  }
+
+  .page-interieure {
+    padding: 30px 12px;
+  }
+
+  .page-interieure h2 {
+    font-size: 1.1rem;
+  }
+
+  .page-interieure p {
+    font-size: 0.85rem;
+  }
+
+  .livre-couverture p {
+    font-size: 1.3rem;
+  }
+
+  #precedent {
+    left: -30px;
+  }
+
+  #suivant {
+    right: -30px;
+  }
 }
