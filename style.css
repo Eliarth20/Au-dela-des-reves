@@ -732,3 +732,20 @@ body.page-univers .livre {
     right: -30px;
   }
 }
+
+/* TEXTE DES PAGES DU LIVRE */
+
+.contenu-page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 25px;
+}
+
+.page-interieure:empty {
+  background: #f1e5c9;
+}
