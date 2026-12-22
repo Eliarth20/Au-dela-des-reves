@@ -511,22 +511,49 @@ body.page-univers .univers-container > p {
 
 /* SCENE DU LIVRE */
 
+
+/* POSITION DU LIVRE */
+
 .livre-scene {
-  width: 650px;
-  max-width: 85vw;
+  width: 310px;
+  height: 430px;
+  margin: 10px auto 0;
   perspective: 1800px;
-  margin: 10px auto;
+  flex-shrink: 0;
 }
+
+/* LIVRE FERME */
 
 body.page-univers .livre {
   position: relative;
-  width: 100%;
+  width: 310px;
   height: 430px;
   padding: 0;
   background: transparent;
   border: none;
-  border-radius: 0;
   box-shadow: none;
+}
+
+/* BOUTON SOUS LE LIVRE */
+
+body.page-univers .ouvrir-livre {
+  display: block;
+  position: static;
+  margin: 35px auto 50px;
+  padding: 14px 35px;
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  color: #f3eee6;
+  background: rgba(214, 184, 122, 0.12);
+  border: 1px solid #d6b87a;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+body.page-univers .ouvrir-livre:hover {
+  background: rgba(214, 184, 122, 0.25);
+  transform: translateY(-3px);
 }
 
 /* COUVERTURE */
