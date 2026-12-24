@@ -511,9 +511,9 @@ body.page-univers .univers-container > p {
 /* LIVRE FERME - FORMAT A5 */
 
 .livre-scene {
-  width: 370px;
+  width: 740px;
   height: 525px;
-  max-width: 85vw;
+  max-width: 95vw;
   perspective: 1800px;
   margin: 10px auto 0;
   flex-shrink: 0;
@@ -534,8 +534,11 @@ body.page-univers .livre {
 .livre-couverture {
   position: absolute;
   z-index: 3;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  bottom: 0;
+  left: 25%;
+  right: auto;
+  width: 50%;
   height: 100%;
   padding: 25px;
 
@@ -555,7 +558,7 @@ body.page-univers .livre {
   transform-origin: left center;
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  transition: transform 1.5s ease;
+  transition: transform 1.5s ease, left 1.5s ease;
 }
 
 /* ORNEMENT PROVISOIRE */
@@ -648,6 +651,7 @@ body.page-univers .livre {
 /* OUVERTURE */
 
 .livre.ouvert .livre-couverture {
+  left: 0;
   width: 50%;
   transform: rotateY(-175deg);
 }
