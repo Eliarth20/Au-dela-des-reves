@@ -62,23 +62,65 @@ function afficherPages() {
   boutonSuivant.style.visibility =
     pageActuelle === chapitres.length - 1 ? "hidden" : "visible";
 }
+// ANIMATION DE TOURNAGE DES PAGES
+
+let animationEnCours = false;
+
+function changerPage(direction) {
+
+  const nouvellePage = pageActuelle + direction;
+
+  if (
+    animationEnCours ||
+    nouvellePage < 0 ||
+    nouvellePage >= chapitres.length
+  ) {
+    return;
+  }
+
+  animationEnCours = true;
+
+  // Choisir la page qui va tourner
+  const pageAnimee = direction === 1 ? pageDroite : pageGauche;
+
+  // Choisir le sens de l'animation
+  const classeAnimation = direction === 1
+    ? "page-qui-tourne"
+    : "page-qui-tourne-retour";
+
+  // Relancer l'animation
+  pageAnimee.classList.remove(
+    "page-qui-tourne",
+    "page-qui-tourne-retour"
+  );
+
+  void pageAnimee.offsetWidth;
+
+  pageAnimee.classList.add(classeAnimation);
+
+  // Changer le contenu après l'animation
+  setTimeout(function() {
+
+    pageAnimee.classList.remove(classeAnimation);
+
+    pageActuelle = nouvellePage;
+    afficherPages();
+
+    animationEnCours = false;
+
+  }, 900);
+}
 
 // PAGE SUIVANTE
 
 boutonSuivant.addEventListener("click", function() {
-  if (pageActuelle < chapitres.length - 1) {
-    pageActuelle++;
-    afficherPages();
-  }
+  changerPage(1);
 });
 
 // PAGE PRECEDENTE
 
 boutonPrecedent.addEventListener("click", function() {
-  if (pageActuelle > 0) {
-    pageActuelle--;
-    afficherPages();
-  }
+  changerPage(-1);
 });
 
 afficherPages();
