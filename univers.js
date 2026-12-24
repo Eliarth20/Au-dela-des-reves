@@ -17,8 +17,9 @@ const chapitres = [
       <div class="contenu-page">
         <h2>Bienvenue dans Nyx</h2>
         <p>
-          Un monde rempli de rêves, de rencontres et de mystères...
-          Découvre les récits qui se cachent au-delà des rêves.
+         Un monde enchanté, pleins de quêtes et de mystère,
+                  Rejoins ses personnages et leurs aventures
+                  pour découvrir ce qu'il te cache encore.
         </p>
       </div>
     `
