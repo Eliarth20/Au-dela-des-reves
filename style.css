@@ -684,6 +684,7 @@ body.page-univers .livre {
 
 body.page-univers .ouvrir-livre {
   display: block;
+  position: relative;
   margin: 35px auto 50px;
   padding: 14px 35px;
   font-family: Georgia, serif;
