@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +14,9 @@
 <body class="page-univers">
 
   <header>
-    <a href="index.html" class="site-title">Au-delà des rêves</a>
+    <a href="index.html" class="site-title">
+      Au-delà des rêves
+    </a>
   </header>
 
   <main class="univers-container">
@@ -21,46 +24,75 @@
     <h1>Mille histoires et aventures...</h1>
 
     <p>
-      Ouvre ce livre pour découvrir tout ce 
+      Ouvre ce livre pour découvrir tout ce
       que l'univers te cache encore !
     </p>
-    
-<button class="ouvrir-livre" id="ouvrir-livre">
-  Entrer dans le livre
-</button>
-    
-<div class="livre-scene">
 
-  <div class="livre" id="livre">
+    <!-- LE LIVRE -->
 
-    <div class="livre-couverture" id="couverture">
-      <p>Au-delà des rêves</p>
-      <span>Un voyage au cœur de Nyx</span>
+    <div class="livre-scene">
+
+      <div class="livre" id="livre">
+
+        <!-- COUVERTURE -->
+
+        <div class="livre-couverture" id="couverture">
+          <p>Au-delà des rêves</p>
+          <span>Un voyage au cœur de Nyx</span>
+        </div>
+
+        <!-- PAGES INTERIEURES -->
+
+        <div class="pages" id="pages">
+
+          <button
+            class="fleche-page"
+            id="precedent"
+            aria-label="Page précédente">
+            ‹
+          </button>
+
+          <div class="double-page">
+
+            <div class="page-interieure" id="page-gauche">
+            </div>
+
+            <div class="page-interieure" id="page-droite">
+              <div class="contenu-page">
+                <h2>Bienvenue dans Nyx</h2>
+                <p>
+                  Un monde rempli de rêves, de rencontres
+                  et de mystères...
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <button
+            class="fleche-page"
+            id="suivant"
+            aria-label="Page suivante">
+            ›
+          </button>
+
+        </div>
+
+      </div>
+
     </div>
-    
-    <div class="pages" id="pages">
-      <button class="fleche-page" id="precedent" aria-label="Page précédente">‹</button>
 
-    
-<div class="double-page">
+    <!-- BOUTON SOUS LE LIVRE -->
 
-  <div class="page-interieure" id="page-gauche">
-  </div>
+    <button class="ouvrir-livre" id="ouvrir-livre">
+      Entrer dans le livre
+    </button>
 
-  <div class="page-interieure" id="page-droite">
-    <div class="contenu-page">
-      <h2>Bienvenue dans Nyx</h2>
-      <p>
-        Un monde rempli de rêves, de rencontres et de mystères...
-        Découvre les récits qui se cachent au-delà des rêves.
-      </p>
-    </div>
-  </div>
-<button class="ouvrir-livre" id="ouvrir-livre">
-  Entrer dans le livre
-</button>
-</div>
   </main>
-<script src="univers.js"></script>
+
+  <!-- JAVASCRIPT -->
+
+  <script src="univers.js"></script>
+
 </body>
 </html>
