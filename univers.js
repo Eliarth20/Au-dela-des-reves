@@ -1,4 +1,10 @@
+const couleurMarquePage =
+  localStorage.getItem("couleurMarquePage") || "#668b9c";
 
+document.documentElement.style.setProperty(
+  "--couleur-marque-page",
+  couleurMarquePage
+);
 const livre = document.getElementById("livre");
 const boutonOuvrir = document.getElementById("ouvrir-livre");
 
