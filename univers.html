@@ -22,8 +22,8 @@
     <h1>Mille histoires et aventures...</h1>
     <p>Découvre des histoires inédites en ouvrant ce livre !</p>
 
-    <div class="livre-scene">
-
+<div class="grimoire-lecture">
+  <div class="livre-scene">
       <div class="livre" id="livre">
 
         <!-- Couverture du livre -->
@@ -31,7 +31,34 @@
           <img src="images/couv3.png"
                alt="Couverture du livre Au-delà des rêves">
         </div>
+<aside class="carnet-panneau" id="carnet-panneau" aria-hidden="true">
 
+  <div class="carnet-entete">
+    <h2>Mon carnet</h2>
+    <button id="fermer-carnet" aria-label="Fermer le carnet">×</button>
+  </div>
+
+  <p class="carnet-indication">
+    Tes pensées et tes souvenirs au fil de ta lecture...
+  </p>
+
+  <label for="annotation-page">Mes annotations</label>
+
+  <textarea
+    id="annotation-page"
+    placeholder="Écris ici tes impressions, tes idées ou tes découvertes..."
+  ></textarea>
+
+  <button id="supprimer-annotation" type="button">
+    Effacer cette annotation
+  </button>
+
+  <p class="carnet-sauvegarde" id="carnet-sauvegarde">
+    Tes annotations sont sauvegardées automatiquement.
+  </p>
+
+</aside>
+</div>
         <!-- Pages intérieures -->
         <div class="pages" id="pages">
 
@@ -57,7 +84,6 @@
 
           <button class="fleche-page" id="suivant"
                   aria-label="Page suivante">›</button>
-
         </div>
         
 <button class="marque-page-conteneur" id="bouton-marque-page"
