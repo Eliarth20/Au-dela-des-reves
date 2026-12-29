@@ -1,6 +1,5 @@
 const couleurMarquePage =
-  localStorage.getItem("couleurMarquePage") || "#668b9c";
-
+localStorage.getItem("couleurMarquePage") || "#b3d5e1";
 document.documentElement.style.setProperty(
   "--couleur-marque-page",
   couleurMarquePage
@@ -47,7 +46,19 @@ const chapitres = [
   }
 ];
 
-let pageActuelle = 0;
+// RÉCUPÉRER LA DERNIÈRE PAGE LUE
+
+const pageSauvegardee = Number(
+  localStorage.getItem("pageGrimoire")
+);
+
+let pageActuelle =
+  localStorage.getItem("pageGrimoire") !== null &&
+  Number.isInteger(pageSauvegardee) &&
+  pageSauvegardee >= 0 &&
+  pageSauvegardee < chapitres.length
+    ? pageSauvegardee
+    : 0;
 
 // OUVRIR LE LIVRE
 
