@@ -1,9 +1,12 @@
+
 const couleurMarquePage =
-localStorage.getItem("couleurMarquePage") || "#b3d5e1";
+  localStorage.getItem("couleurMarquePage") || "#b3d5e1";
+
 document.documentElement.style.setProperty(
   "--couleur-marque-page",
   couleurMarquePage
 );
+
 const livre = document.getElementById("livre");
 const boutonOuvrir = document.getElementById("ouvrir-livre");
 
@@ -22,9 +25,9 @@ const chapitres = [
       <div class="contenu-page">
         <h2>Bienvenue dans Nyx</h2>
         <p>
-         Un monde enchanté, pleins de quêtes et de mystère,
-                  Rejoins ses personnages et leurs aventures
-                  pour découvrir ce qu'il te cache encore.
+          Un monde enchanté, pleins de quêtes et de mystère,
+          Rejoins ses personnages et leurs aventures
+          pour découvrir ce qu'il te cache encore.
         </p>
       </div>
     `
@@ -48,25 +51,23 @@ const chapitres = [
 
 // RÉCUPÉRER LA DERNIÈRE PAGE LUE
 
-const pageSauvegardee = Number(
-  localStorage.getItem("pageGrimoire")
-);
+const pageSauvegardee = localStorage.getItem("pageGrimoire");
 
 let pageActuelle =
-  localStorage.getItem("pageGrimoire") !== null &&
-  Number.isInteger(pageSauvegardee) &&
-  pageSauvegardee >= 0 &&
-  pageSauvegardee < chapitres.length
-    ? pageSauvegardee
+  pageSauvegardee !== null &&
+  Number.isInteger(Number(pageSauvegardee)) &&
+  Number(pageSauvegardee) >= 0 &&
+  Number(pageSauvegardee) < chapitres.length
+    ? Number(pageSauvegardee)
     : 0;
 
 // OUVRIR LE LIVRE
 
 boutonOuvrir.addEventListener("click", function() {
-  console.log("Le bouton fonctionne !");
   livre.classList.add("ouvert");
   boutonOuvrir.style.display = "none";
 });
+
 // AFFICHER LES PAGES
 
 function afficherPages() {
@@ -79,17 +80,13 @@ function afficherPages() {
   boutonSuivant.style.visibility =
     pageActuelle === chapitres.length - 1 ? "hidden" : "visible";
 }
+
 // ANIMATION DE TOURNAGE DES PAGES
 
 let animationEnCours = false;
 
-pageActuelle = nouvellePage;
+function changerPage(direction) {
 
-// SAUVEGARDER LA PAGE ACTUELLE
-
-localStorage.setItem("pageGrimoire", pageActuelle);
-
-afficherPages();
   const nouvellePage = pageActuelle + direction;
 
   if (
@@ -103,14 +100,17 @@ afficherPages();
   animationEnCours = true;
 
   // Choisir la page qui va tourner
+
   const pageAnimee = direction === 1 ? pageDroite : pageGauche;
 
   // Choisir le sens de l'animation
+
   const classeAnimation = direction === 1
     ? "page-qui-tourne"
     : "page-qui-tourne-retour";
 
   // Relancer l'animation
+
   pageAnimee.classList.remove(
     "page-qui-tourne",
     "page-qui-tourne-retour"
@@ -121,11 +121,17 @@ afficherPages();
   pageAnimee.classList.add(classeAnimation);
 
   // Changer le contenu après l'animation
+
   setTimeout(function() {
 
     pageAnimee.classList.remove(classeAnimation);
 
     pageActuelle = nouvellePage;
+
+    // SAUVEGARDER LA DERNIÈRE PAGE LUE
+
+    localStorage.setItem("pageGrimoire", pageActuelle);
+
     afficherPages();
 
     animationEnCours = false;
@@ -145,12 +151,16 @@ boutonPrecedent.addEventListener("click", function() {
   changerPage(-1);
 });
 
+// AFFICHAGE INITIAL
+
 afficherPages();
+
+// MARQUE-PAGE
 
 const boutonMarquePage = document.getElementById("bouton-marque-page");
 
 if (boutonMarquePage) {
-  boutonMarquePage.addEventListener("click", function () {
+  boutonMarquePage.addEventListener("click", function() {
     const visible = boutonMarquePage.classList.toggle("visible");
 
     boutonMarquePage.setAttribute("aria-expanded", visible);
