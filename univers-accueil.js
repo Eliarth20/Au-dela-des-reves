@@ -3,8 +3,7 @@ const apercu = document.getElementById("marque-page-apercu");
 const boutonsCouleur = document.querySelectorAll(".couleur");
 const boutonOuvrir = document.getElementById("ouvrir-mon-grimoire");
 
-let couleurChoisie =
-  localStorage.getItem("couleurMarquePage") || "#668b9c";
+let couleurChoisie = localStorage.getItem("couleurMarquePage") || "#b3d5e1";
 
 function appliquerCouleur(couleur) {
   couleurChoisie = couleur;
