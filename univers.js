@@ -73,7 +73,9 @@ boutonOuvrir.addEventListener("click", function() {
 function afficherPages() {
   pageGauche.innerHTML = chapitres[pageActuelle].gauche;
   pageDroite.innerHTML = chapitres[pageActuelle].droite;
-
+if (carnetPanneau && carnetPanneau.classList.contains("ouvert")) {
+  afficherAnnotation();
+}
   boutonPrecedent.style.visibility =
     pageActuelle === 0 ? "hidden" : "visible";
 
