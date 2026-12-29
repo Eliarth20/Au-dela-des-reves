@@ -83,8 +83,13 @@ function afficherPages() {
 
 let animationEnCours = false;
 
-function changerPage(direction) {
+pageActuelle = nouvellePage;
 
+// SAUVEGARDER LA PAGE ACTUELLE
+
+localStorage.setItem("pageGrimoire", pageActuelle);
+
+afficherPages();
   const nouvellePage = pageActuelle + direction;
 
   if (
