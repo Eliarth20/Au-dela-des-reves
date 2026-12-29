@@ -78,7 +78,6 @@ nav a:hover {
 }
 
 
-
 /* ================================= */
 /* APPARENCE DU QUIZ 1               */
 /* ================================= */
@@ -290,6 +289,7 @@ nav a:hover {
   justify-content: center;
   padding: 100px 10%;
 }
+
 /* COMPTEUR ET BARRE DE PROGRESSION */
 
 .progression-quiz {
@@ -320,6 +320,7 @@ nav a:hover {
   border-radius: 20px;
   transition: width 0.5s ease;
 }
+
 /* TRANSITION D'APPARITION DES QUESTIONS */
 
 @keyframes apparitionQuiz {
@@ -337,6 +338,7 @@ nav a:hover {
 .page-quiz.quiz-en-cours #quiz-content:not([hidden]) > * {
   animation: apparitionQuiz 0.5s ease both;
 }
+
 /* BOUTON RECOMMENCER */
 
 #recommencer,
@@ -370,6 +372,7 @@ nav a:hover {
   gap: 20px;
   flex-wrap: wrap;
 }
+
 .titre-cadeaux {
   text-align: center;
   font-family: Georgia, serif;
@@ -380,7 +383,9 @@ nav a:hover {
   margin: 20px 0 45px;
 }
 
+
 /* PAGE DE SÉLECTION DES QUIZ */
+
 body.page-quiz-selection {
   min-height: 100vh;
   display: flex;
@@ -393,12 +398,14 @@ body.page-quiz-selection {
 }
 
 /* TITRE */
+
 body.page-quiz-selection header {
   width: 100%;
   padding: 25px 20px 10px;
 }
 
 /* AMAS DE QUIZ */
+
 body.page-quiz-selection main {
   width: 100%;
   flex: 1;
@@ -418,6 +425,7 @@ body.page-quiz-selection .quiz-list {
 }
 
 /* BOUTONS */
+
 body.page-quiz-selection .quiz-list a {
   display: inline-block;
   background: rgba(15, 13, 35, 0.82);
@@ -432,6 +440,7 @@ body.page-quiz-selection .quiz-list a {
 }
 
 /* PETITES VARIATIONS DE TAILLE ET DE POSITION */
+
 body.page-quiz-selection .quiz-list a:nth-child(2),
 body.page-quiz-selection .quiz-list a:nth-child(6) {
   font-size: 1.08rem;
@@ -448,24 +457,30 @@ body.page-quiz-selection .quiz-list a:nth-child(4) {
 }
 
 /* SURVOL */
+
 body.page-quiz-selection .quiz-list a:hover {
   background: rgba(214, 184, 122, 0.3);
   border-color: #d6b87a;
   transform: translateY(-4px);
 }
+
+
 /* FOND DES PAGES DE QUIZ */
 
 /* Avant de commencer : illustration des personnages */
+
 body.page-quiz {
   background:
     url("images/perso-quiz.png") center center / cover no-repeat fixed;
 }
 
 /* Après avoir cliqué sur Commencer : fond étoilé */
+
 body.page-quiz.quiz-en-cours {
   background:
     url("images/fond.png") center center / cover no-repeat fixed;
 }
+
 
 /* ================================= */
 /* PAGE UNIVERS - LE LIVRE           */
@@ -508,7 +523,8 @@ body.page-univers .univers-container > p {
   margin-bottom: 40px;
 }
 
-/* LIVRE FERME - FORMAT A5 */
+
+/* LIVRE */
 
 .livre-scene {
   width: 740px;
@@ -529,8 +545,8 @@ body.page-univers .livre {
   box-shadow: none;
 }
 
+
 /* COUVERTURE */
-/* COUVERTURE ILLUSTRÉE */
 
 .livre-couverture {
   position: absolute;
@@ -540,13 +556,14 @@ body.page-univers .livre {
   left: 25%;
   width: 50%;
   height: 100%;
-
   overflow: hidden;
+
   border-radius: 8px 18px 18px 8px;
 
   transform-origin: left center;
   transform-style: preserve-3d;
   backface-visibility: hidden;
+
   transition: transform 1.5s ease, left 1.5s ease;
 }
 
@@ -556,16 +573,9 @@ body.page-univers .livre {
   height: 100%;
   object-fit: cover;
 }
-/* PAGES ILLUSTRÉES */
 
-.page-interieure {
-  background-image: url("images/page.png");
-  background-position: center;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  background-color: #f1e5c9;
-}
-/* PAGES INTERIEURES */
+
+/* PAGES INTÉRIEURES */
 
 .pages {
   position: absolute;
@@ -591,12 +601,41 @@ body.page-univers .livre {
   height: 100%;
   padding: 45px 30px;
   text-align: center;
+
   border-right: 1px solid rgba(161, 123, 72, 0.5);
+
+  background-image: url("images/pages.png");
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-color: #f1e5c9;
 }
 
 .page-interieure:last-child {
   border-right: none;
 }
+
+.contenu-page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+.page-interieure h2 {
+  font-size: 1.5rem;
+  font-weight: normal;
+}
+
+.page-interieure p {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+
 /* ANIMATION DE TOURNAGE DES PAGES */
 
 .page-interieure.page-qui-tourne {
@@ -624,61 +663,6 @@ body.page-univers .livre {
   }
 }
 
-.contenu-page {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 25px;
-}
-
-.page-interieure h2 {
-  font-size: 1.5rem;
-  font-weight: normal;
-}
-
-.page-interieure p {
-  font-size: 1rem;
-  line-height: 1.8;
-}
-
-/* OUVERTURE */
-
-.livre.ouvert .livre-couverture {
-  left: 0;
-  width: 50%;
-  transform: rotateY(-175deg);
-}
-
-.livre.ouvert .pages {
-  opacity: 1;
-  visibility: visible;
-  transition-delay: 0.5s;
-}
-
-/* FLECHES */
-
-.fleche-page {
-  position: absolute;
-  z-index: 5;
-  top: 50%;
-  transform: translateY(-50%);
-  border: none;
-  background: transparent;
-  color: #8c693d;
-  font-size: 3rem;
-  cursor: pointer;
-}
-
-#precedent {
-  left: -45px;
-}
-
-#suivant {
-  right: -45px;
-}
 .page-interieure.page-qui-tourne-retour {
   position: relative;
   z-index: 4;
@@ -703,6 +687,68 @@ body.page-univers .livre {
     box-shadow: none;
   }
 }
+
+
+/* OUVERTURE DU LIVRE */
+
+.livre.ouvert .livre-couverture {
+  left: 0;
+  width: 50%;
+  transform: rotateY(-175deg);
+}
+
+.livre.ouvert .pages {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0.5s;
+}
+
+
+/* MARQUE-PAGE */
+
+.marque-page {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 3%;
+
+  width: 34px;
+  height: 145px;
+  object-fit: fill;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.livre.ouvert .marque-page {
+  opacity: 1;
+}
+
+
+/* FLÈCHES */
+
+.fleche-page {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #8c693d;
+  font-size: 3rem;
+  cursor: pointer;
+}
+
+#precedent {
+  left: -45px;
+}
+
+#suivant {
+  right: -45px;
+}
+
+
 /* BOUTON SOUS LE LIVRE */
 
 body.page-univers .ouvrir-livre {
@@ -725,16 +771,14 @@ body.page-univers .ouvrir-livre:hover {
   transform: translateY(-3px);
 }
 
+
 /* ADAPTATION MOBILE */
 
 @media (max-width: 600px) {
+
   .livre-scene {
     width: 300px;
     height: 425px;
-  }
-
-  .livre-couverture p {
-    font-size: 1.8rem;
   }
 
   .page-interieure {
@@ -756,25 +800,10 @@ body.page-univers .ouvrir-livre:hover {
   #suivant {
     right: -30px;
   }
-}
-.page-interieure:empty {
-  background-color: #f1e5c9;
-}
-/* MARQUE-PAGE */
 
-.marque-page {
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  right: 3%;
-  width: 34px;
-  height: 145px;
-  object-fit: fill;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.6s ease;
-}
+  .marque-page {
+    width: 25px;
+    height: 110px;
+  }
 
-.livre.ouvert .marque-page {
-  opacity: 1;
 }
