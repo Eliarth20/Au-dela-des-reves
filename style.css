@@ -740,9 +740,15 @@ body.page-univers .livre {
 
 /* MARQUE-PAGE */
 
+/* MARQUE-PAGE */
+
+.livre {
+  position: relative;
+}
+
 .marque-page-conteneur {
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   top: 0;
   right: 3%;
   width: 34px;
@@ -759,6 +765,7 @@ body.page-univers .livre {
   width: 100%;
   height: 100%;
   object-fit: fill;
+  mix-blend-mode: multiply;
 }
 
 .livre.ouvert .marque-page-conteneur {
