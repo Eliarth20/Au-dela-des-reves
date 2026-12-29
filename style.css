@@ -1060,22 +1060,22 @@ background-color: var(--couleur-marque-page, #b3d5e1);}
 
 /* BOUTON POUR OUVRIR LE CARNET */
 
+/* BOUTON POUR OUVRIR LE CARNET */
 .bouton-carnet {
   position: absolute;
-  top: 50%;
+  top: 28%;
   right: -125px;
   transform: translateY(-50%);
+  z-index: 6;
 
   padding: 12px 16px;
   border: 1px solid #b18b50;
   border-radius: 8px;
-
   background: #f3dfb9;
   color: #40334a;
 
   font-family: Georgia, serif;
   font-size: 0.95rem;
-
   cursor: pointer;
   transition: background 0.3s ease;
 }
@@ -1083,8 +1083,6 @@ background-color: var(--couleur-marque-page, #b3d5e1);}
 .bouton-carnet:hover {
   background: #ead2aa;
 }
-
-
 /* ADAPTATION AUX PETITS ÉCRANS */
 
 @media (max-width: 1100px) {
