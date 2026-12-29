@@ -963,3 +963,127 @@ background-color: var(--couleur-marque-page, #b3d5e1);}
   background: rgba(214,184,122,0.25);
   transform: translateY(-3px);
 }
+/* ESPACE DE LECTURE ET CARNET */
+
+.grimoire-lecture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  width: 100%;
+  margin: 20px auto;
+}
+
+/* PANNEAU DU CARNET */
+
+.carnet-panneau {
+  display: none;
+  flex-direction: column;
+  gap: 15px;
+
+  width: 280px;
+  min-width: 280px;
+  min-height: 390px;
+
+  padding: 25px;
+
+  background: #f3dfb9;
+  border: 2px solid #b18b50;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+
+  color: #40334a;
+}
+
+.carnet-panneau.ouvert {
+  display: flex;
+}
+
+.carnet-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.carnet-entete h2 {
+  margin: 0;
+}
+
+#fermer-carnet {
+  border: none;
+  background: transparent;
+  color: #40334a;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.carnet-indication {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.carnet-panneau label {
+  font-weight: bold;
+}
+
+#annotation-page {
+  width: 100%;
+  min-height: 190px;
+  padding: 12px;
+  resize: vertical;
+
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+
+  color: #40334a;
+  background: #fffaf0;
+  border: 1px solid #b18b50;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+#supprimer-annotation {
+  padding: 9px;
+  border: 1px solid #b18b50;
+  border-radius: 5px;
+  background: #ead2aa;
+  color: #40334a;
+  cursor: pointer;
+}
+
+.carnet-sauvegarde {
+  font-size: 0.75rem;
+  font-style: italic;
+}
+
+/* BOUTON POUR OUVRIR LE CARNET */
+
+.bouton-carnet {
+  position: absolute;
+  top: 50%;
+  right: -15px;
+  transform: translate(100%, -50%);
+
+  padding: 10px 14px;
+  border: 1px solid #b18b50;
+  border-radius: 5px;
+
+  background: #f3dfb9;
+  color: #40334a;
+  cursor: pointer;
+}
+
+/* ADAPTATION AUX PETITS ÉCRANS */
+
+@media (max-width: 1100px) {
+  .grimoire-lecture {
+    flex-direction: column;
+  }
+
+  .carnet-panneau {
+    width: min(90%, 500px);
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
