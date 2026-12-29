@@ -902,7 +902,6 @@ body.page-accueil-grimoire header {
   width: 75px;
   height: 210px;
   background-color: var(--couleur-marque-page, #668b9c);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
 }
 
 .marque-page-apercu img {
