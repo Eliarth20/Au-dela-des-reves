@@ -130,3 +130,13 @@ boutonPrecedent.addEventListener("click", function() {
 });
 
 afficherPages();
+
+const boutonMarquePage = document.getElementById("bouton-marque-page");
+
+if (boutonMarquePage) {
+  boutonMarquePage.addEventListener("click", function () {
+    const visible = boutonMarquePage.classList.toggle("visible");
+
+    boutonMarquePage.setAttribute("aria-expanded", visible);
+  });
+}
