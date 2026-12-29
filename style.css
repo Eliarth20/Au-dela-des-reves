@@ -559,7 +559,7 @@ body.page-univers .livre {
 /* PAGES ILLUSTRÉES */
 
 .page-interieure {
-  background-image: url("images/page-grimoire.png");
+  background-image: url("images/page.png");
   background-position: center;
   background-size: 100% 100%;
   background-repeat: no-repeat;
