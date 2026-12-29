@@ -22,84 +22,117 @@
     <h1>Mille histoires et aventures...</h1>
     <p>Découvre des histoires inédites en ouvrant ce livre !</p>
 
-<div class="grimoire-lecture">
-  <div class="livre-scene">
-      <div class="livre" id="livre">
+    <!-- ESPACE DU GRIMOIRE ET DU CARNET -->
 
-        <!-- Couverture du livre -->
-        <div class="livre-couverture" id="couverture">
-          <img src="images/couv3.png"
-               alt="Couverture du livre Au-delà des rêves">
-        </div>
-<aside class="carnet-panneau" id="carnet-panneau" aria-hidden="true">
+    <div class="grimoire-lecture">
 
-  <div class="carnet-entete">
-    <h2>Mon carnet</h2>
-    <button id="fermer-carnet" aria-label="Fermer le carnet">×</button>
-  </div>
+      <!-- LIVRE -->
 
-  <p class="carnet-indication">
-    Tes pensées et tes souvenirs au fil de ta lecture...
-  </p>
+      <div class="livre-scene">
 
-  <label for="annotation-page">Mes annotations</label>
+        <div class="livre" id="livre">
 
-  <textarea
-    id="annotation-page"
-    placeholder="Écris ici tes impressions, tes idées ou tes découvertes..."
-  ></textarea>
+          <!-- COUVERTURE -->
 
-  <button id="supprimer-annotation" type="button">
-    Effacer cette annotation
-  </button>
+          <div class="livre-couverture" id="couverture">
 
-  <p class="carnet-sauvegarde" id="carnet-sauvegarde">
-    Tes annotations sont sauvegardées automatiquement.
-  </p>
-
-</aside>
-</div>
-    <button class="bouton-carnet" id="bouton-carnet" type="button">
-  Mon carnet
-</button>
-        <!-- Pages intérieures -->
-        <div class="pages" id="pages">
-
-          <button class="fleche-page" id="precedent"
-                  aria-label="Page précédente">‹</button>
-
-          <div class="double-page">
-
-            <div class="page-interieure" id="page-gauche"></div>
-
-            <div class="page-interieure" id="page-droite">
-              <div class="contenu-page">
-                <h2>Bienvenue à Nyx !</h2>
-                <p>
-                  Un monde enchanté, plein de quêtes et de mystères.
-                  Rejoins ses personnages et leurs aventures pour
-                  découvrir ce qu'il te cache encore.
-                </p>
-              </div>
-            </div>
+            <img src="images/couv3.png"
+                 alt="Couverture du livre Au-delà des rêves">
 
           </div>
 
-          <button class="fleche-page" id="suivant"
-                  aria-label="Page suivante">›</button>
+          <!-- PAGES INTÉRIEURES -->
+
+          <div class="pages" id="pages">
+
+            <button class="fleche-page" id="precedent"
+                    aria-label="Page précédente">‹</button>
+
+            <div class="double-page">
+
+              <div class="page-interieure" id="page-gauche"></div>
+
+              <div class="page-interieure" id="page-droite">
+
+                <div class="contenu-page">
+
+                  <h2>Bienvenue à Nyx !</h2>
+
+                  <p>
+                    Un monde enchanté, plein de quêtes et de mystères.
+                    Rejoins ses personnages et leurs aventures pour
+                    découvrir ce qu'il te cache encore.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <button class="fleche-page" id="suivant"
+                    aria-label="Page suivante">›</button>
+
+          </div>
+
+          <!-- MARQUE-PAGE -->
+
+          <button class="marque-page-conteneur" id="bouton-marque-page"
+                  aria-label="Afficher ou ranger le marque-page"
+                  aria-expanded="false">
+
+            <img src="images/marque%20page.png" alt="">
+
+          </button>
+
+          <!-- BOUTON DU CARNET -->
+
+          <button class="bouton-carnet" id="bouton-carnet" type="button">
+            Mon carnet
+          </button>
+
         </div>
-        
-<button class="marque-page-conteneur" id="bouton-marque-page"
-  aria-label="Afficher ou ranger le marque-page"
-  aria-expanded="false">
-
-  <img src="images/marque%20page.png" alt="">
-
-</button>
 
       </div>
 
+      <!-- PANNEAU DU CARNET -->
+
+      <aside class="carnet-panneau" id="carnet-panneau"
+             aria-hidden="true">
+
+        <div class="carnet-entete">
+
+          <h2>Mon carnet</h2>
+
+          <button id="fermer-carnet"
+                  aria-label="Fermer le carnet">×</button>
+
+        </div>
+
+        <p class="carnet-indication">
+          Tes pensées et tes souvenirs au fil de ta lecture...
+        </p>
+
+        <label for="annotation-page">Mes annotations</label>
+
+        <textarea
+          id="annotation-page"
+          placeholder="Écris ici tes impressions, tes idées ou tes découvertes..."
+        ></textarea>
+
+        <button id="supprimer-annotation" type="button">
+          Effacer cette annotation
+        </button>
+
+        <p class="carnet-sauvegarde" id="carnet-sauvegarde">
+          Tes annotations sont sauvegardées automatiquement.
+        </p>
+
+      </aside>
+
     </div>
+
+    <!-- BOUTON POUR OUVRIR LE LIVRE -->
 
     <button class="ouvrir-livre" id="ouvrir-livre">
       Entrer dans ce nouveau monde !
