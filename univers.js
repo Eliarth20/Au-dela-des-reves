@@ -61,27 +61,53 @@ let pageActuelle =
     ? Number(pageSauvegardee)
     : 0;
 
-// OUVRIR LE LIVRE
+// ELEMENTS DU CARNET PERSONNEL
+// On les déclare AVANT l'affichage des pages.
 
-boutonOuvrir.addEventListener("click", function() {
-  livre.classList.add("ouvert");
-  boutonOuvrir.style.display = "none";
-});
+const boutonCarnet = document.getElementById("bouton-carnet");
+const carnetPanneau = document.getElementById("carnet-panneau");
+const fermerCarnet = document.getElementById("fermer-carnet");
+const annotationPage = document.getElementById("annotation-page");
+const supprimerAnnotation = document.getElementById("supprimer-annotation");
+const carnetSauvegarde = document.getElementById("carnet-sauvegarde");
+
+// RÉCUPÉRER LES ANNOTATIONS ENREGISTRÉES
+
+let annotations = JSON.parse(
+  localStorage.getItem("annotationsGrimoire") || "{}"
+);
+
+// AFFICHER L'ANNOTATION DE LA DOUBLE-PAGE ACTUELLE
+
+function afficherAnnotation() {
+  if (annotationPage) {
+    annotationPage.value = annotations[pageActuelle] || "";
+  }
+}
 
 // AFFICHER LES PAGES
 
 function afficherPages() {
   pageGauche.innerHTML = chapitres[pageActuelle].gauche;
   pageDroite.innerHTML = chapitres[pageActuelle].droite;
-if (carnetPanneau && carnetPanneau.classList.contains("ouvert")) {
-  afficherAnnotation();
-}
+
+  if (carnetPanneau && carnetPanneau.classList.contains("ouvert")) {
+    afficherAnnotation();
+  }
+
   boutonPrecedent.style.visibility =
     pageActuelle === 0 ? "hidden" : "visible";
 
   boutonSuivant.style.visibility =
     pageActuelle === chapitres.length - 1 ? "hidden" : "visible";
 }
+
+// OUVRIR LE LIVRE
+
+boutonOuvrir.addEventListener("click", function() {
+  livre.classList.add("ouvert");
+  boutonOuvrir.style.display = "none";
+});
 
 // ANIMATION DE TOURNAGE DES PAGES
 
@@ -101,17 +127,11 @@ function changerPage(direction) {
 
   animationEnCours = true;
 
-  // Choisir la page qui va tourner
-
   const pageAnimee = direction === 1 ? pageDroite : pageGauche;
-
-  // Choisir le sens de l'animation
 
   const classeAnimation = direction === 1
     ? "page-qui-tourne"
     : "page-qui-tourne-retour";
-
-  // Relancer l'animation
 
   pageAnimee.classList.remove(
     "page-qui-tourne",
@@ -122,15 +142,11 @@ function changerPage(direction) {
 
   pageAnimee.classList.add(classeAnimation);
 
-  // Changer le contenu après l'animation
-
   setTimeout(function() {
 
     pageAnimee.classList.remove(classeAnimation);
 
     pageActuelle = nouvellePage;
-
-    // SAUVEGARDER LA DERNIÈRE PAGE LUE
 
     localStorage.setItem("pageGrimoire", pageActuelle);
 
@@ -153,10 +169,6 @@ boutonPrecedent.addEventListener("click", function() {
   changerPage(-1);
 });
 
-// AFFICHAGE INITIAL
-
-afficherPages();
-
 // MARQUE-PAGE
 
 const boutonMarquePage = document.getElementById("bouton-marque-page");
@@ -168,65 +180,67 @@ if (boutonMarquePage) {
     boutonMarquePage.setAttribute("aria-expanded", visible);
   });
 }
+
 // CARNET PERSONNEL
 
-const boutonCarnet = document.getElementById("bouton-carnet");
-const carnetPanneau = document.getElementById("carnet-panneau");
-const fermerCarnet = document.getElementById("fermer-carnet");
-const annotationPage = document.getElementById("annotation-page");
-const supprimerAnnotation = document.getElementById("supprimer-annotation");
-const carnetSauvegarde = document.getElementById("carnet-sauvegarde");
+if (boutonCarnet && carnetPanneau) {
 
-// Récupérer les annotations enregistrées
+  // OUVRIR LE CARNET
 
-let annotations = JSON.parse(
-  localStorage.getItem("annotationsGrimoire") || "{}"
-);
+  boutonCarnet.addEventListener("click", function() {
+    carnetPanneau.classList.add("ouvert");
+    carnetPanneau.setAttribute("aria-hidden", "false");
+    afficherAnnotation();
+  });
 
-// Afficher l'annotation de la double-page actuelle
+  // FERMER LE CARNET
 
-function afficherAnnotation() {
-  annotationPage.value = annotations[pageActuelle] || "";
+  if (fermerCarnet) {
+    fermerCarnet.addEventListener("click", function() {
+      carnetPanneau.classList.remove("ouvert");
+      carnetPanneau.setAttribute("aria-hidden", "true");
+    });
+  }
+
+  // ENREGISTRER AUTOMATIQUEMENT LES MODIFICATIONS
+
+  if (annotationPage) {
+    annotationPage.addEventListener("input", function() {
+      annotations[pageActuelle] = annotationPage.value;
+
+      localStorage.setItem(
+        "annotationsGrimoire",
+        JSON.stringify(annotations)
+      );
+
+      if (carnetSauvegarde) {
+        carnetSauvegarde.textContent = "Annotation sauvegardée !";
+      }
+    });
+  }
+
+  // SUPPRIMER L'ANNOTATION
+
+  if (supprimerAnnotation) {
+    supprimerAnnotation.addEventListener("click", function() {
+      delete annotations[pageActuelle];
+
+      localStorage.setItem(
+        "annotationsGrimoire",
+        JSON.stringify(annotations)
+      );
+
+      if (annotationPage) {
+        annotationPage.value = "";
+      }
+
+      if (carnetSauvegarde) {
+        carnetSauvegarde.textContent = "Annotation effacée.";
+      }
+    });
+  }
 }
 
-// Ouvrir le carnet
+// AFFICHAGE INITIAL
 
-boutonCarnet.addEventListener("click", function() {
-  carnetPanneau.classList.add("ouvert");
-  carnetPanneau.setAttribute("aria-hidden", "false");
-  afficherAnnotation();
-});
-
-// Fermer le carnet
-
-fermerCarnet.addEventListener("click", function() {
-  carnetPanneau.classList.remove("ouvert");
-  carnetPanneau.setAttribute("aria-hidden", "true");
-});
-
-// Enregistrer automatiquement les modifications
-
-annotationPage.addEventListener("input", function() {
-  annotations[pageActuelle] = annotationPage.value;
-
-  localStorage.setItem(
-    "annotationsGrimoire",
-    JSON.stringify(annotations)
-  );
-
-  carnetSauvegarde.textContent = "Annotation sauvegardée !";
-});
-
-// Supprimer l'annotation de la page actuelle
-
-supprimerAnnotation.addEventListener("click", function() {
-  delete annotations[pageActuelle];
-
-  localStorage.setItem(
-    "annotationsGrimoire",
-    JSON.stringify(annotations)
-  );
-
-  annotationPage.value = "";
-  carnetSauvegarde.textContent = "Annotation effacée.";
-});
+afficherPages();
