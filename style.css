@@ -737,9 +737,6 @@ body.page-univers .livre {
   transition-delay: 0.5s;
 }
 
-
-/* MARQUE-PAGE */
-
 /* MARQUE-PAGE */
 
 .livre {
@@ -752,9 +749,8 @@ body.page-univers .livre {
   top: 0;
   right: 3%;
   width: 34px;
-  height: 145px;
+  height: 136px;
   background-color: var(--couleur-marque-page, #668b9c);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.6s ease;
