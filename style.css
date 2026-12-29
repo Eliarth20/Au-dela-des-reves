@@ -1087,3 +1087,28 @@ background-color: var(--couleur-marque-page, #b3d5e1);}
     box-sizing: border-box;
   }
 }
+
+/* CORRECTION AFFICHAGE DU GRIMOIRE */
+
+body.page-univers .livre {
+  position: relative;
+  isolation: isolate;
+}
+
+body.page-univers .livre .pages {
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+body.page-univers .livre.ouvert .pages {
+  opacity: 1;
+  visibility: visible;
+  display: block;
+  transition: opacity 0.8s ease 0.5s;
+}
+
+body.page-univers .livre.ouvert .livre-couverture {
+  z-index: 3;
+}
