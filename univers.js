@@ -63,10 +63,10 @@ let pageActuelle =
 // OUVRIR LE LIVRE
 
 boutonOuvrir.addEventListener("click", function() {
+  console.log("Le bouton fonctionne !");
   livre.classList.add("ouvert");
   boutonOuvrir.style.display = "none";
 });
-
 // AFFICHER LES PAGES
 
 function afficherPages() {
