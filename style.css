@@ -1057,9 +1057,6 @@ background-color: var(--couleur-marque-page, #b3d5e1);}
   font-style: italic;
 }
 
-
-/* BOUTON POUR OUVRIR LE CARNET */
-
 /* BOUTON POUR OUVRIR LE CARNET */
 .bouton-carnet {
   position: absolute;
