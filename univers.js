@@ -166,3 +166,65 @@ if (boutonMarquePage) {
     boutonMarquePage.setAttribute("aria-expanded", visible);
   });
 }
+// CARNET PERSONNEL
+
+const boutonCarnet = document.getElementById("bouton-carnet");
+const carnetPanneau = document.getElementById("carnet-panneau");
+const fermerCarnet = document.getElementById("fermer-carnet");
+const annotationPage = document.getElementById("annotation-page");
+const supprimerAnnotation = document.getElementById("supprimer-annotation");
+const carnetSauvegarde = document.getElementById("carnet-sauvegarde");
+
+// Récupérer les annotations enregistrées
+
+let annotations = JSON.parse(
+  localStorage.getItem("annotationsGrimoire") || "{}"
+);
+
+// Afficher l'annotation de la double-page actuelle
+
+function afficherAnnotation() {
+  annotationPage.value = annotations[pageActuelle] || "";
+}
+
+// Ouvrir le carnet
+
+boutonCarnet.addEventListener("click", function() {
+  carnetPanneau.classList.add("ouvert");
+  carnetPanneau.setAttribute("aria-hidden", "false");
+  afficherAnnotation();
+});
+
+// Fermer le carnet
+
+fermerCarnet.addEventListener("click", function() {
+  carnetPanneau.classList.remove("ouvert");
+  carnetPanneau.setAttribute("aria-hidden", "true");
+});
+
+// Enregistrer automatiquement les modifications
+
+annotationPage.addEventListener("input", function() {
+  annotations[pageActuelle] = annotationPage.value;
+
+  localStorage.setItem(
+    "annotationsGrimoire",
+    JSON.stringify(annotations)
+  );
+
+  carnetSauvegarde.textContent = "Annotation sauvegardée !";
+});
+
+// Supprimer l'annotation de la page actuelle
+
+supprimerAnnotation.addEventListener("click", function() {
+  delete annotations[pageActuelle];
+
+  localStorage.setItem(
+    "annotationsGrimoire",
+    JSON.stringify(annotations)
+  );
+
+  annotationPage.value = "";
+  carnetSauvegarde.textContent = "Annotation effacée.";
+});
